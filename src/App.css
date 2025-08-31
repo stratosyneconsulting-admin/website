@@ -1,0 +1,252 @@
+body {
+  margin: 0;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  background: #f6f6f6;
+  color: #181818;
+}
+
+body::before {
+  content: none;
+}
+
+.App {
+  margin: 0;
+}
+
+.App::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,255,255,0.3); /* Lowered opacity */
+  z-index: 0;
+}
+
+.App > * {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.company-logo {
+  height: 72px;
+  width: 72px;
+  margin-right: 1.5rem;
+  transition: height 0.2s, width 0.2s;
+}
+
+.logo-text {
+  font-size: 1.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #181818;
+  margin-right: auto;
+}
+
+.main-header {
+  background: #fff;
+  border-bottom: 2px solid #181818;
+  padding: 0.5rem 0;
+}
+
+.main-header nav {
+  float: right;
+}
+
+.main-header nav a {
+  color: #181818;
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.main-header nav a:hover {
+  color: #e60028;
+}
+
+.hero {
+  position: relative;
+  /* background: linear-gradient(120deg, #181818 60%, #e60028 100%), url('your-banner.jpg') center/cover no-repeat; */
+  color: #fff;
+  padding: 5rem 0 4rem 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 24, 24, 0.55);
+  z-index: 0;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1.2rem;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.18);
+}
+
+.hero p {
+  font-size: 1.35rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-weight: 400;
+  color: #f6f6f6;
+  margin-bottom: 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+
+.about-section,
+.services-section,
+.contact-section {
+  padding: 3rem 0 2rem 0;
+}
+
+.about-section {
+  background: #fff;
+}
+
+.services-section {
+  background: #f6f6f6;
+}
+
+.contact-section {
+  background: #fff;
+}
+
+h1 {
+  color: #0070f3;
+}
+
+h2 {
+  color: #181818;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  margin-bottom: 1rem;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+section {
+  margin-bottom: 0;
+  padding: 4rem 0 4rem 0;
+}
+
+header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+}
+
+a {
+  color: #e60028;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.service-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-icon {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 2.5rem 2rem;
+  flex: 1 1 240px;
+  min-width: 260px;
+  max-width: 340px;
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.service-card:hover, .service-card.open {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  background: #f8f8fa;
+  border-color: #e60028;
+  transform: translateY(-4px) scale(1.03);
+}
+
+.service-card h3 {
+  margin: 0;
+  color: #181818;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.service-details {
+  margin-top: 1rem;
+  color: #333;
+  font-size: 1rem;
+}
+
+.main-footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .services-list {
+    flex-direction: column;
+    align-items: center;
+  }
+  .service-card {
+    width: 90%;
+    min-width: unset;
+    max-width: unset;
+  }
+  .container {
+    width: 98%;
+    padding: 0 1vw;
+  }
+}
