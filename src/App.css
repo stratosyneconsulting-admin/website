@@ -111,7 +111,7 @@ body::before {
   position: relative;
   background: linear-gradient(135deg, #f6f8fc 0%, #ffffff 100%);
   color: #181818;
-  padding: 5rem 0 6rem 0;
+  padding: 6rem 0 6rem 0;
   text-align: center;
   overflow: hidden;
 }
