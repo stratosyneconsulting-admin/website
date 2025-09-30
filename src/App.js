@@ -66,6 +66,23 @@ const services = [
 
 function App() {
 	const [openIndex, setOpenIndex] = useState(null);
+	const [isScrolled, setIsScrolled] = useState(false);
+
+	// Handle scroll effect for header
+	React.useEffect(() => {
+		const handleScroll = () => {
+			setIsScrolled(window.scrollY > 20);
+		};
+		window.addEventListener('scroll', handleScroll);
+		return () => window.removeEventListener('scroll', handleScroll);
+	}, []);
+
+	const scrollToSection = (sectionId) => {
+		const element = document.getElementById(sectionId);
+		if (element) {
+			element.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
 
 	const handleToggle = (idx) => {
 		setOpenIndex(openIndex === idx ? null : idx);
@@ -73,14 +90,14 @@ function App() {
 
 	return (
 		<div>
-			<header className="main-header">
+			<header className={`main-header${isScrolled ? ' scrolled' : ''}`}>
 				<div className="container header-flex">
 					<img src={Logo} alt="Stratosyne Logo" className="company-logo" />
 					<div className="logo-text">Stratosyne Consulting</div>
 					<nav>
-						<a href="#about">About</a>
-						<a href="#services">Services</a>
-						<a href="#contact">Contact</a>
+						<a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}>About</a>
+						<a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }}>Services</a>
+						<a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}>Contact</a>
 					</nav>
 				</div>
 			</header>
@@ -89,16 +106,47 @@ function App() {
 				<div className="container">
 					<h1>Empowering Your Business Transformation</h1>
 					<p>Expert consulting for strategy, technology, and growth.</p>
+					<div className="hero-buttons">
+						<button 
+							className="primary-btn" 
+							onClick={() => scrollToSection('services')}
+						>
+							Explore Services
+						</button>
+						<button 
+							className="secondary-btn"
+							onClick={() => scrollToSection('contact')}
+						>
+							Contact Us
+						</button>
+					</div>
 				</div>
 			</section>
 
 			<section id="about" className="about-section">
 				<div className="container">
 					<h2>About Us</h2>
-					<p>
-						Stratosyne Consulting helps organizations achieve their goals through expert advice, innovative solutions, and
-						hands-on support. We are committed to your success.
+					<p className="about-lead">
+						Empowering businesses through innovative technology solutions and expert consulting.
 					</p>
+					<p className="about-text">
+						Stratosyne Consulting helps organizations achieve their goals through expert advice, innovative solutions, and
+						hands-on support. We combine deep technical expertise with business acumen to deliver transformative results.
+					</p>
+					<div className="about-stats">
+						<div className="stat-item">
+							<span className="stat-number">50+</span>
+							<span className="stat-label">Projects Delivered</span>
+						</div>
+						<div className="stat-item">
+							<span className="stat-number">95%</span>
+							<span className="stat-label">Client Satisfaction</span>
+						</div>
+						<div className="stat-item">
+							<span className="stat-number">24/7</span>
+							<span className="stat-label">Support</span>
+						</div>
+					</div>
 				</div>
 			</section>
 
