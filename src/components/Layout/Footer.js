@@ -29,24 +29,25 @@ const Footer = () => {
                     <div>
                         <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-slate-400">Social</h4>
                         <div className="flex space-x-6">
-                            <a href="#" className="text-2xl text-slate-400 hover:text-white transition-colors">
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 hover:text-white transition-colors" aria-label="LinkedIn">
                                 <FaLinkedin />
                             </a>
-                            <a href="#" className="text-2xl text-slate-400 hover:text-white transition-colors">
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 hover:text-white transition-colors" aria-label="Twitter">
                                 <FaTwitter />
                             </a>
-                            <a href="#" className="text-2xl text-slate-400 hover:text-white transition-colors">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 hover:text-white transition-colors" aria-label="GitHub">
                                 <FaGithub />
                             </a>
                         </div>
                     </div>
                 </div>
-
-                <div className="border-t border-slate-800 mt-16 pt-8 text-center text-slate-500 text-sm">
-                    &copy; {new Date().getFullYear()} Stratosyne Consulting. All rights reserved.
-                </div>
             </div>
-        </footer>
+
+            <div className="border-t border-slate-800 mt-16 pt-8 text-center text-slate-500 text-sm">
+                &copy; {new Date().getFullYear()} Stratosyne Consulting. All rights reserved.
+            </div>
+        </div>
+        </footer >
     );
 };
 
