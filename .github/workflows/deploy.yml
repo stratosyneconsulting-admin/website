@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - init
       - UI/UX_components_addition
 
 permissions:
