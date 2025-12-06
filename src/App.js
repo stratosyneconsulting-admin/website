@@ -1,200 +1,55 @@
-import React, { useState } from 'react';
-import './App.css';
-import Logo from './logo.svg';
-
-// Import icons for each service
-import { FaCogs, FaHeartbeat, FaLaptopCode, FaPencilRuler, FaCloud, FaDatabase, FaLock, FaCube } from 'react-icons/fa';
-
-const services = [
-	{
-		title: 'DevOps',
-		summary: 'End-to-end automation and CI/CD pipelines.',
-		details:
-			'We streamline your software delivery process with robust CI/CD pipelines, infrastructure as code, and automation, ensuring faster and more reliable releases.',
-		icon: <FaCogs className="service-icon" style={{ color: '#e60028' }} />,
-	},
-	{
-		title: 'SRE - Alerting and Monitoring',
-		summary: 'Proactive reliability engineering.',
-		details:
-			'Our SRE team implements advanced alerting and monitoring solutions, enabling proactive incident response and maintaining high system reliability.',
-		icon: <FaHeartbeat className="service-icon" style={{ color: '#0070f3' }} />,
-	},
-	{
-		title: 'Website Development',
-		summary: 'Modern, responsive web solutions.',
-		details:
-			'We build fast, secure, and scalable websites tailored to your business needs, using the latest technologies and best practices.',
-		icon: <FaLaptopCode className="service-icon" style={{ color: '#181818' }} />,
-	},
-	{
-		title: 'Product Design',
-		summary: 'User-centric digital experiences.',
-		details:
-			'Our design team crafts intuitive and engaging user experiences, from wireframes to polished interfaces, ensuring your product stands out.',
-		icon: <FaPencilRuler className="service-icon" style={{ color: '#e60028' }} />,
-	},
-	{
-		title: 'Cloud Services / Solution Architecture',
-		summary: 'Scalable and secure cloud solutions.',
-		details:
-			'We architect, migrate, and manage cloud infrastructure on AWS, Azure, or GCP, optimizing for performance, cost, and security.',
-		icon: <FaCloud className="service-icon" style={{ color: '#0070f3' }} />,
-	},
-	{
-		title: 'Database Management',
-		summary: 'Reliable data solutions.',
-		details:
-			'Our experts handle database design, optimization, migration, and maintenance, ensuring your data is always available and secure.',
-		icon: <FaDatabase className="service-icon" style={{ color: '#181818' }} />,
-	},
-	{
-		title: 'Blockchain Development',
-		summary: 'Next-gen decentralized apps.',
-		details:
-			'We develop secure and scalable blockchain solutions, including smart contracts, dApps, and integrations with existing systems.',
-		icon: <FaCube className="service-icon" style={{ color: '#e60028' }} />,
-	},
-	{
-		title: 'Information/Cloud Security',
-		summary: 'Protect your digital assets.',
-		details:
-			'We provide comprehensive security assessments, cloud security architecture, and ongoing monitoring to safeguard your information.',
-		icon: <FaLock className="service-icon" style={{ color: '#0070f3' }} />,
-	},
-];
+import React from 'react';
+import Navbar from './components/Layout/Navbar';
+import Footer from './components/Layout/Footer';
+import GuidingLine from './components/UI/GuidingLine';
+import Hero from './components/Sections/Hero';
+import Process from './components/Sections/Process';
+import Services from './components/Sections/Services';
 
 function App() {
-	const [openIndex, setOpenIndex] = useState(null);
-	const [isScrolled, setIsScrolled] = useState(false);
-
-	// Handle scroll effect for header
-	React.useEffect(() => {
-		const handleScroll = () => {
-			setIsScrolled(window.scrollY > 20);
-		};
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
-
-	const scrollToSection = (sectionId) => {
-		const element = document.getElementById(sectionId);
-		if (element) {
-			element.scrollIntoView({ behavior: 'smooth' });
-		}
-	};
-
-	const handleToggle = (idx) => {
-		setOpenIndex(openIndex === idx ? null : idx);
-	};
-
 	return (
-		<div>
-			<header className={`main-header${isScrolled ? ' scrolled' : ''}`}>
-				<div className="container header-flex">
-					<img src={Logo} alt="Stratosyne Logo" className="company-logo" />
-					<div className="logo-text">Stratosyne Consulting</div>
-					<nav>
-						<a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}>About</a>
-						<a href="#services" onClick={(e) => { e.preventDefault(); scrollToSection('services'); }}>Services</a>
-						<a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}>Contact</a>
-					</nav>
-				</div>
-			</header>
+		<div className="relative bg-background min-h-screen selection:bg-accent/20 selection:text-primary">
+			<Navbar />
 
-			<section className="hero">
-				<div className="container">
-					<h1>Empowering Your Business Transformation</h1>
-					<p>Expert consulting for strategy, technology, and growth.</p>
-					<div className="hero-buttons">
-						<button 
-							className="primary-btn" 
-							onClick={() => scrollToSection('services')}
-						>
-							Explore Services
-						</button>
-						<button 
-							className="secondary-btn"
-							onClick={() => scrollToSection('contact')}
-						>
-							Contact Us
-						</button>
-					</div>
-				</div>
-			</section>
+			<main className="relative">
+				{/* The Guiding Line runs through the entire main content */}
+				<GuidingLine />
 
-			<section id="about" className="about-section">
-				<div className="container">
-					<h2>About Us</h2>
-					<p className="about-lead">
-						Empowering businesses through innovative technology solutions and expert consulting.
-					</p>
-					<p className="about-text">
-						Stratosyne Consulting helps organizations achieve their goals through expert advice, innovative solutions, and
-						hands-on support. We combine deep technical expertise with business acumen to deliver transformative results.
-					</p>
-					<div className="about-stats">
-						<div className="stat-item">
-							<span className="stat-number">50+</span>
-							<span className="stat-label">Projects Delivered</span>
-						</div>
-						<div className="stat-item">
-							<span className="stat-number">95%</span>
-							<span className="stat-label">Client Satisfaction</span>
-						</div>
-						<div className="stat-item">
-							<span className="stat-number">24/7</span>
-							<span className="stat-label">Support</span>
-						</div>
-					</div>
-				</div>
-			</section>
+				<Hero />
+				<Process />
+				<Services />
 
-			<section id="services" className="services-section">
-				<div className="container">
-					<h2>Our Services</h2>
-					<div className="services-list">
-						{services.map((service, idx) => (
-							<div
-								key={service.title}
-								className={`service-card${openIndex === idx ? ' open' : ''}`}
-								onClick={() => handleToggle(idx)}
-								style={{ cursor: 'pointer' }}
+				<section id="contact" className="py-32 container mx-auto px-6 text-center relative z-10">
+					<div className="bg-primary rounded-sm p-12 md:p-20 text-white overflow-hidden relative">
+						<div className="relative z-10">
+							<h2 className="text-3xl md:text-5xl font-bold mb-6">Ready to Engineer Your Future?</h2>
+							<p className="text-slate-300 mb-10 max-w-xl mx-auto text-lg">
+								Schedule a consultation to discuss how we can transform your complex challenges into clear solutions.
+							</p>
+							<a
+								href="mailto:stratosyneconsulting@gmail.com"
+								className="inline-block bg-accent px-8 py-4 rounded-sm font-bold text-white hover:bg-white hover:text-primary transition-colors duration-300"
 							>
-								<div className="service-header">
-									{service.icon}
-									<h3>{service.title}</h3>
-								</div>
-								<p>{service.summary}</p>
-								{openIndex === idx && (
-									<div className="service-details">
-										<p>{service.details}</p>
-									</div>
-								)}
-							</div>
-						))}
+								Book Your Consultation
+							</a>
+						</div>
+
+						{/* Background pattern */}
+						<div className="absolute top-0 left-0 w-full h-full opacity-10">
+							<svg width="100%" height="100%">
+								<pattern id="footer-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+									<path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1" />
+								</pattern>
+								<rect width="100%" height="100%" fill="url(#footer-grid)" />
+							</svg>
+						</div>
 					</div>
-				</div>
-			</section>
+				</section>
+			</main>
 
-			<section id="contact" className="contact-section">
-				<div className="container">
-					<h2>Contact Us</h2>
-					<p>
-						Email:{' '}
-						<a href="mailto:stratosyneconsulting@gmail.com">stratosyneconsulting@gmail.com</a>
-					</p>
-				</div>
-			</section>
-
-			<footer className="main-footer">
-				<div className="container">
-					&copy; {new Date().getFullYear()} Stratosyne Consulting. All rights reserved.
-				</div>
-			</footer>
+			<Footer />
 		</div>
 	);
 }
 
 export default App;
-
