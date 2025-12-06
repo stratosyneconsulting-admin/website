@@ -41,13 +41,13 @@ const Footer = () => {
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div className="border-t border-slate-800 mt-16 pt-8 text-center text-slate-500 text-sm">
-                &copy; {new Date().getFullYear()} Stratosyne Consulting. All rights reserved.
+
+                <div className="border-t border-slate-800 mt-16 pt-8 text-center text-slate-500 text-sm">
+                    &copy; {new Date().getFullYear()} Stratosyne Consulting. All rights reserved.
+                </div>
             </div>
-        </div>
-        </footer >
+        </footer>
     );
 };
 
