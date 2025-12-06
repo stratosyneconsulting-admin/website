@@ -1,6 +1,7 @@
 {
   "name": "website",
   "version": "0.1.0",
+  "homepage": "https://stratosyneconsulting-admin.github.io/website",
   "private": true,
   "dependencies": {
     "framer-motion": "^12.23.25",
